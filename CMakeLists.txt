@@ -4,10 +4,10 @@
 #
 # usage: Edit "VARIABLES"-section to suit project requirements.
 #        For debug build:
-#          cmake -DCMAKE_TOOLCHAIN_FILE=cubeide-gcc.cmake  -S ./ -B Debug -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug
+#          cmake -DCMAKE_TOOLCHAIN_FILE="$PWD\cubeide-gcc.cmake"  -S . -B Debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug
 #          make -C Debug VERBOSE=1 -j
 #        For release build:
-#          cmake -DCMAKE_TOOLCHAIN_FILE=cubeide-gcc.cmake  -S ./ -B Release -G"Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+#          cmake -DCMAKE_TOOLCHAIN_FILE="$PWD\cubeide-gcc.cmake"  -S . -B Release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
 #          make -C Release VERBOSE=1 -j
 #############################################################################################################################
 cmake_minimum_required(VERSION 3.20)
@@ -66,11 +66,15 @@ set (PROJECT_SOURCES
 	Driver/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.c
 	# FreeRTOS/Source/portable/MemMang
 	Driver/FreeRTOS/Source/portable/MemMang/heap_4.c
+	#Segger RTT files
+	Driver/SeggerRTT/src/SEGGER_RTT.c
+	Driver/SeggerRTT/src/SEGGER_RTT_printf.c
 	)
 
 set (PROJECT_DEFINES
 	# LIST COMPILER DEFINITIONS HERE
 	STM32F767xx
+	__SOFT_FP__
     )
 
 set (PROJECT_INCLUDES
@@ -79,6 +83,7 @@ set (PROJECT_INCLUDES
 	Driver/CMSIS/Include/
 	Driver/FreeRTOS/Source/include/
 	Driver/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/
+	Driver/SeggerRTT/inc/
     )
 
 ############ MODIFY ACCORDING TO REQUIREMENTS) ########################

@@ -19,6 +19,8 @@
 #include <stdint.h>
 #include "stm32f767xx.h"
 #include "core_cm7.h"
+#include "SEGGER_RTT.h"
+#include "cmsis_os.h"
 
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
@@ -26,7 +28,12 @@
 
 int main(void)
 {
+    void SEGGER_RTT_Init(void); 
+    SEGGER_RTT_ConfigUpBuffer(0, NULL, NULL, 0, SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL);
 
     /* Loop forever */
-	for(;;);
+	for(;;) 
+    {
+        
+    }
 }
