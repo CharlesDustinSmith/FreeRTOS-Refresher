@@ -1,0 +1,111 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Configure DEBUG",			
+			"type": "shell",
+			"command": "cmake",
+			"args": [
+				"-S", "${workspaceFolder}",
+				"-B", "${workspaceFolder}/Debug",
+				"-G", "NMake Makefiles",
+				"-DCMAKE_TOOLCHAIN_FILE=${workspaceFolder}/cubeide-gcc.cmake",
+				"-DCMAKE_BUILD_TYPE=Debug"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"detail": "Configure the build for debug"
+		},
+		{
+			"label": "Configure RELEASE",			
+			"type": "shell",
+			"command": "cmake",
+			"args": [
+				"-S", "${workspaceFolder}",
+				"-B", "${workspaceFolder}/Release",
+				"-G", "NMake Makefiles",
+				"-DCMAKE_TOOLCHAIN_FILE=${workspaceFolder}/cubeide-gcc.cmake",
+				"-DCMAKE_BUILD_TYPE=Release"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"detail": "Configure the build for release"
+		}, 		
+		{
+			"label": "Build DEBUG",
+			"type": "shell",
+			"command": "cmake",
+			"args": [
+				"--build", "${workspaceFolder}/Debug" 
+			],
+			"dependsOn": "Configure DEBUG",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": "$gcc", 
+			"detail": "Build a debug version of the STM32F7 project"
+		}, 
+		{
+			"label": "Build RELEASE",
+			"type": "shell",
+			"command": "cmake",
+			"args": [
+				"--build", "${workspaceFolder}/Release"
+			], 
+			"dependsOn": "Configure RELEASE",
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"problemMatcher": "$gcc", 
+			"detail": "Build a release version of the STM32F7 project"
+		},
+		{
+			"label": "Flash DEBUG",
+			"type": "shell",
+			"command": "cmake",
+			"args": [
+				"--build", "${workspaceFolder}/Debug",
+				"--target", "flashDebug"
+			],
+			"dependsOn": "Build DEBUG",
+			"detail": "Flash version of the STM32F7 project"
+		},
+		{
+			"label": "Flash RELEASE",
+			"type": "shell",
+			"command": "cmake",
+			"args": [
+				"--build", "${workspaceFolder}/Release", 
+				"--target", "flashRelease"
+			],
+			"dependsOn": "Build RELEASE",
+			"detail": "Flash version of the STM32F7 project"
+		}, 		 
+		{
+			"label": "Clean DEBUG", 
+			"type": "shell", 
+			"command": "Remove-Item", 
+			"args": [
+				"-Path", "${workspaceFolder}/Debug",
+				"-Recurse",
+				"-Force"
+			],
+			"problemMatcher": [],
+			"detail": "Removing the Debug folder..."
+		}, 
+		{
+			"label": "Clean RELEASE", 
+			"type": "shell", 
+			"command": "Remove-Item",
+			"args": [
+				"-Path", "${workspaceFolder}/Release",
+				"-Recurse",
+				"-Force"
+			], 
+			"problemMatcher": [],
+			"detail": "Removing the Release folder..."
+		}, 		
+	]
+}

@@ -1,0 +1,12 @@
+device STM32F767ZI
+if SWD
+speed 4000
+connect
+
+r
+h
+loadfile Release\1_Task_Creation.elf
+
+r
+g
+qc

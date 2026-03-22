@@ -4,10 +4,10 @@
 #
 # usage: Edit "VARIABLES"-section to suit project requirements.
 #        For debug build:
-#          cmake -DCMAKE_TOOLCHAIN_FILE="$PWD\cubeide-gcc.cmake"  -S . -B Debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug
+#          cmake -DCMAKE_TOOLCHAIN_FILE="$PWD\cubeide-gcc.cmake"  -S . -B Debug -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Debug
 #          make -C Debug VERBOSE=1 -j
 #        For release build:
-#          cmake -DCMAKE_TOOLCHAIN_FILE="$PWD\cubeide-gcc.cmake"  -S . -B Release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+#          cmake -DCMAKE_TOOLCHAIN_FILE="$PWD\cubeide-gcc.cmake"  -S . -B Release -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release
 #          make -C Release VERBOSE=1 -j
 #############################################################################################################################
 cmake_minimum_required(VERSION 3.20)
@@ -36,15 +36,17 @@ set (MFLOAT_ABI_MIX                   "-mfloat-abi=softfp")
 #######################################################################
 
 ###################### VARIABLES ######################################
-set (PROJECT_NAME             "1_Task_Creation")
-set (PROJECT_TYPE             "exe")
-set (LINKER_SCRIPT            "../STM32F767ZITX_FLASH.ld")
-set (MCPU                     "-mcpu=Cortex-M7")
-set (MFPU                 "-mfpu=fpv5-d16")
-set (MFLOAT_ABI               "")
-set (RUNTIME_LIBRARY          "--specs=nano.specs")
-set (RUNTIME_LIBRARY_SYSCALLS "--specs=nosys.specs")
-
+set (PROJECT_NAME             			"1_Task_Creation")
+set (PROJECT_TYPE             			"exe")
+set (LINKER_SCRIPT            			"../STM32F767ZITX_FLASH.ld")
+set (MCPU                     			"-mcpu=Cortex-M7")
+set (MFPU                 				"-mfpu=fpv5-d16")
+set (MFLOAT_ABI               			"")
+set (RUNTIME_LIBRARY          			"--specs=nano.specs")
+set (RUNTIME_LIBRARY_SYSCALLS 			"--specs=nosys.specs")
+set (JLinkExe							"C:/Program Files/SEGGER/JLink/JLink.exe")
+set (JLink_Debug_FLAGS					"-CommandFile \"${CMAKE_HOME_DIRECTORY}/tools/utils/Flash/flashDebug.jlink\"")
+set (JLink_Release_FLAGS				"-CommandFile \"${CMAKE_HOME_DIRECTORY}/tools/utils/Flash/flashRelease.jlink\"")
 
 set (PROJECT_SOURCES
 	# LIST SOURCE FILES HERE
@@ -84,6 +86,7 @@ set (PROJECT_INCLUDES
 	Driver/FreeRTOS/Source/include/
 	Driver/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/
 	Driver/SeggerRTT/inc/
+	Driver/FreeRTOS/Source/CMSIS_RTOS/
     )
 
 ############ MODIFY ACCORDING TO REQUIREMENTS) ########################
@@ -100,6 +103,16 @@ if (${PROJECT_TYPE} MATCHES ${PROJECT_TYPE_EXECUTABLE})
 elseif (${PROJECT_TYPE} MATCHES ${PROJECT_TYPE_STATIC_LIBRARY})
   add_library(${PROJECT_NAME} ${PROJECT_SOURCES})
 endif()
+
+add_custom_target(flashDebug
+	COMMAND ${JLinkExe} ${JLink_Debug_FLAGS}
+	COMMENT "Running flash for the debug build..."
+)
+
+add_custom_target(flashRelease
+	COMMAND ${JLinkExe} ${JLink_Release_FLAGS}
+	COMMENT "Running flash for the release build..."
+)
 
 add_compile_definitions (${PROJECT_DEFINES})
 include_directories (${PROJECT_INCLUDES})

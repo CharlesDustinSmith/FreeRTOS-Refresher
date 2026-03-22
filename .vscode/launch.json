@@ -1,0 +1,34 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "J-Link Debug (STM32F767ZI)",
+            "type": "cortex-debug",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/Debug/1_Task_Creation.elf",
+            "request": "launch",
+            "runToEntryPoint": "main",
+            "servertype": "jlink",
+            "serverpath": "C:/Program Files/SEGGER/JLink/JLinkGDBServerCL.exe",
+            "serverArgs": [
+                "-if", "SWD",
+                "-speed", "4000",
+                "-device", "STM32F767ZI"
+            ],
+            "gdbPath": "arm-none-eabi-gdb",
+            "postRestartCommands": [
+                "monitor reset", 
+                "monitor halt"
+            ],
+            "showDevDebugOutput": "none",
+            "device": "STM32F767ZI",
+            "interface": "swd",
+            "serialNumber": "", //If you have more than one J-Link probe, add the serial number here.
+            "svdFile": "${workspaceFolder}/tools/svd/STM32F767.svd",
+            "armToolchainPath": "C:/Program Files (x86)/GNU Arm Embedded Toolchain/10 2021.10/bin"
+        }
+    ]
+}
