@@ -57,20 +57,112 @@ set (PROJECT_SOURCES
 	Sources/system_stm32f7xx.c
 	# FreeRTOS c files
 	# FreeRTOS/*.c
-	Driver/FreeRTOS/Source/croutine.c
-	Driver/FreeRTOS/Source/event_groups.c
-	Driver/FreeRTOS/Source/list.c
-	Driver/FreeRTOS/Source/queue.c
-	Driver/FreeRTOS/Source/stream_buffer.c
-	Driver/FreeRTOS/Source/tasks.c
-	Driver/FreeRTOS/Source/timers.c
+	Drivers/FreeRTOS/Source/croutine.c
+	Drivers/FreeRTOS/Source/event_groups.c
+	Drivers/FreeRTOS/Source/list.c
+	Drivers/FreeRTOS/Source/queue.c
+	Drivers/FreeRTOS/Source/stream_buffer.c
+	Drivers/FreeRTOS/Source/tasks.c
+	Drivers/FreeRTOS/Source/timers.c
 	# FreeRTOS/portable/GCC/ARM_CM7/r0p1/*.c 
-	Driver/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.c
+	Drivers/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.c
 	# FreeRTOS/Source/portable/MemMang
-	Driver/FreeRTOS/Source/portable/MemMang/heap_4.c
-	#Segger RTT files
-	Driver/SeggerRTT/src/SEGGER_RTT.c
-	Driver/SeggerRTT/src/SEGGER_RTT_printf.c
+	Drivers/FreeRTOS/Source/portable/MemMang/heap_4.c
+	# Segger RTT files
+	Drivers/SeggerRTT/src/SEGGER_RTT.c
+	Drivers/SeggerRTT/src/SEGGER_RTT_printf.c
+	# HAL Driver Source files
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_adc_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_adc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_can.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_cec.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_cortex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_crc_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_crc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_cryp_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_cryp.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_dac_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_dac.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_dcmi_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_dcmi.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_dfsdm.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_dma_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_dma.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_dma2d.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_dsi.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_eth.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_exti.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_flash_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_flash.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_gpio.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_hash_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_hash.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_hcd.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_i2c_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_i2c.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_i2s.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_irda.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_iwdg.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_jpeg.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_lptim.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_ltdc_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_ltdc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_mdios.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_mmc.c
+	# Drivers/HAL_Driver/Src/stm32f7xx_hal_msp_template.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_nand.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_nor.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_pcd_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_pcd.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_pwr_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_pwr.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_qspi.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_rcc_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_rcc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_rng.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_rtc_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_rtc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_sai_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_sai.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_sd.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_sdram.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_smartcard_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_smartcard.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_smbus.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_spdifrx.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_spi_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_spi.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_sram.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_tim_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_tim.c
+	# Drivers/HAL_Driver/Src/stm32f7xx_hal_timebase_rtc_alarm_template.c
+	# Drivers/HAL_Driver/Src/stm32f7xx_hal_timebase_rtc_wakeup_template.c
+	# Drivers/HAL_Driver/Src/stm32f7xx_hal_timebase_tim_template.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_uart_ex.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_uart.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_usart.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal_wwdg.c
+	Drivers/HAL_Driver/Src/stm32f7xx_hal.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_adc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_crc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_dac.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_dma.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_dma2d.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_exti.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_fmc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_gpio.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_i2c.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_lptim.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_pwr.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_rcc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_rng.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_rtc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_sdmmc.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_spi.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_tim.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_usart.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_usb.c
+	Drivers/HAL_Driver/Src/stm32f7xx_ll_utils.c
 	)
 
 set (PROJECT_DEFINES
@@ -81,12 +173,13 @@ set (PROJECT_DEFINES
 
 set (PROJECT_INCLUDES
 	# LIST INCLUDE DIRECTORIES HERE
-	Driver/CMSIS/Device/ST/STM32F7xx/Include/
-	Driver/CMSIS/Include/
-	Driver/FreeRTOS/Source/include/
-	Driver/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/
-	Driver/SeggerRTT/inc/
-	Driver/FreeRTOS/Source/CMSIS_RTOS/
+	Drivers/CMSIS/Device/ST/STM32F7xx/Include/
+	Drivers/CMSIS/Include/
+	Drivers/FreeRTOS/Source/include/
+	Drivers/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/
+	Drivers/SeggerRTT/inc/
+	Drivers/FreeRTOS/Source/CMSIS_RTOS/
+	Drivers/HAL_Driver/Inc/
     )
 
 ############ MODIFY ACCORDING TO REQUIREMENTS) ########################

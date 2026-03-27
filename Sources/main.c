@@ -26,14 +26,48 @@
  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
+
+void vBlueLedControllerTask(void *pvParameters);
+void vRedLedControllerTask(void *pvParameters);
+
 int main(void)
 {
     void SEGGER_RTT_Init(void); 
     SEGGER_RTT_ConfigUpBuffer(0, NULL, NULL, 0, SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL);
+    SEGGER_RTT_ConfigUpBuffer(0, NULL, NULL, 0, SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL);
 
+    xTaskCreate(vBlueLedControllerTask,
+                "Blue LED Controller",
+                100,
+                NULL,
+                1,
+                NULL);
+
+    xTaskCreate(vRedLedControllerTask,
+                "Red LED Controller",
+                100,
+                NULL,
+                1,
+                NULL);            
+
+    vTaskStartScheduler();
     /* Loop forever */
-	for(;;) 
+}
+
+void vBlueLedControllerTask(void *pvParameters)
+{
+    while(1)
     {
-        
+        SEGGER_RTT_printf(0, "vBlueLedControllerTask running...\r\n"); 
+        for(volatile int i = 0 ; 1 < 1000000; i++){}
+    }
+}
+
+void vRedLedControllerTask(void *pvParameters)
+{
+    while(1)
+    {
+        SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\n"); 
+        for(volatile int i = 0 ; 1 < 1000000; i++){}
     }
 }
