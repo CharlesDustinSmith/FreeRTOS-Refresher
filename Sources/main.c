@@ -26,32 +26,61 @@
  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
+#define TaskProfiler            uint32_t
+volatile TaskProfiler BlueTaskProfiler = 0, RedTaskProfiler = 0, GreenTaskProfiler = 0;
 
 void vBlueLedControllerTask(void *pvParameters);
 void vRedLedControllerTask(void *pvParameters);
+void vGreenLedControllerTask(void *pvParameters);
 
 int main(void)
 {
     void SEGGER_RTT_Init(void); 
-    SEGGER_RTT_ConfigUpBuffer(0, NULL, NULL, 0, SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL);
-    SEGGER_RTT_ConfigUpBuffer(0, NULL, NULL, 0, SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL);
+    SEGGER_RTT_ConfigUpBuffer(0, NULL, NULL, 256, SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL);
 
-    xTaskCreate(vBlueLedControllerTask,
-                "Blue LED Controller",
-                100,
+    xTaskCreate(vRedLedControllerTask,
+                "Red LED Controller",
+                256,
                 NULL,
                 1,
                 NULL);
 
-    xTaskCreate(vRedLedControllerTask,
-                "Red LED Controller",
-                100,
-                NULL,
-                1,
-                NULL);            
-
     vTaskStartScheduler();
     /* Loop forever */
+}
+
+void vRedLedControllerTask(void *pvParameters)
+{
+    xTaskCreate(vBlueLedControllerTask,
+                "Blue LED Controller",
+                256,
+                NULL,
+                1,
+                NULL); 
+
+    xTaskCreate(vGreenLedControllerTask,
+                "Green LED Controller",
+                256,
+                NULL,
+                1,
+                NULL);  
+
+    while(1)
+    {
+        SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\n"); 
+        for(volatile int i = 0 ; i < 10000; i++){}
+        RedTaskProfiler++;
+    }
+}
+
+void vGreenLedControllerTask(void *pvParameters)
+{
+    while(1)
+    {
+        SEGGER_RTT_printf(0, "vGreenLedControllerTask running...\r\n"); 
+        for(volatile int i = 0 ; i < 10000; i++){}
+        GreenTaskProfiler++;
+    }
 }
 
 void vBlueLedControllerTask(void *pvParameters)
@@ -59,15 +88,7 @@ void vBlueLedControllerTask(void *pvParameters)
     while(1)
     {
         SEGGER_RTT_printf(0, "vBlueLedControllerTask running...\r\n"); 
-        for(volatile int i = 0 ; 1 < 1000000; i++){}
-    }
-}
-
-void vRedLedControllerTask(void *pvParameters)
-{
-    while(1)
-    {
-        SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\n"); 
-        for(volatile int i = 0 ; 1 < 1000000; i++){}
+        for(volatile int i = 0 ; i < 10000; i++){}
+        BlueTaskProfiler++;
     }
 }

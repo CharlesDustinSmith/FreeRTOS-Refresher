@@ -4,7 +4,8 @@
             "name": "Win32",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${workspaceFolder}/Drivers/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1"
+                "${workspaceFolder}/Drivers/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1",
+                "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.50.35717/include"
             ],
             "defines": [
                 "_DEBUG",
