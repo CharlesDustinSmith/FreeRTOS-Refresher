@@ -26,8 +26,12 @@
  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
+// Task profiler / counter. 
 typedef uint32_t TaskProfiler;
 volatile TaskProfiler BlueTaskProfiler = 0, RedTaskProfiler = 0, GreenTaskProfiler = 0;
+
+// Task handle to be avle to configure the task during runtime if needed.
+TaskHandle_t blue_handle, red_handle, green_handle;
 
 void vBlueLedControllerTask(void *pvParameters);
 void vRedLedControllerTask(void *pvParameters);
@@ -42,34 +46,37 @@ int main(void)
                 "Red LED Controller",
                 256,
                 NULL,
+                2,
+                &red_handle);
+    
+    xTaskCreate(vBlueLedControllerTask,
+                "Blue LED Controller",
+                256,
+                NULL,
+                2,
+                &blue_handle); 
+    
+    xTaskCreate(vGreenLedControllerTask,
+                "Green LED Controller",
+                256,
+                NULL,
                 1,
-                NULL);
-
+                &green_handle);  
+    
     vTaskStartScheduler();
     /* Loop forever */
 }
 
 void vRedLedControllerTask(void *pvParameters)
 {
-    xTaskCreate(vBlueLedControllerTask,
-                "Blue LED Controller",
-                256,
-                NULL,
-                1,
-                NULL); 
-
-    xTaskCreate(vGreenLedControllerTask,
-                "Green LED Controller",
-                256,
-                NULL,
-                1,
-                NULL);  
-
     while(1)
     {
         SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\n"); 
         for(volatile int i = 0 ; i < 10000; i++){}
         RedTaskProfiler++;
+
+        // Changing Grteen Task to higher priority to see the effect of preemption.
+        vTaskPrioritySet(green_handle, 3);
     }
 }
 
