@@ -31,7 +31,10 @@ typedef uint32_t TaskProfiler;
 volatile TaskProfiler BlueTaskProfiler = 0, RedTaskProfiler = 0, GreenTaskProfiler = 0;
 
 // Task handle to be avle to configure the task during runtime if needed.
-TaskHandle_t blue_handle, red_handle, green_handle;
+TaskHandle_t blue_handle, red_handle, green_handle;\
+
+// Variable to get the current priority of the task. 
+uint32_t green_priority;
 
 void vBlueLedControllerTask(void *pvParameters);
 void vRedLedControllerTask(void *pvParameters);
@@ -77,6 +80,8 @@ void vRedLedControllerTask(void *pvParameters)
 
         // Changing Grteen Task to higher priority to see the effect of preemption.
         vTaskPrioritySet(red_handle, 1);
+        // Get the current priority of the green task to see the effect of priority change.
+        green_priority = uxTaskPriorityGet(green_handle);
     }
 }
 
