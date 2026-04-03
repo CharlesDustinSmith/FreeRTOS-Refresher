@@ -26,7 +26,7 @@
  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
-#define TaskProfiler            uint32_t
+typedef uint32_t TaskProfiler;
 volatile TaskProfiler BlueTaskProfiler = 0, RedTaskProfiler = 0, GreenTaskProfiler = 0;
 
 void vBlueLedControllerTask(void *pvParameters);
@@ -35,7 +35,7 @@ void vGreenLedControllerTask(void *pvParameters);
 
 int main(void)
 {
-    void SEGGER_RTT_Init(void); 
+    SEGGER_RTT_Init(); 
     SEGGER_RTT_ConfigUpBuffer(0, NULL, NULL, 256, SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL);
 
     xTaskCreate(vRedLedControllerTask,
