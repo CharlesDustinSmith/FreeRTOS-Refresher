@@ -76,7 +76,7 @@ void vRedLedControllerTask(void *pvParameters)
         RedTaskProfiler++;
 
         // Changing Grteen Task to higher priority to see the effect of preemption.
-        vTaskPrioritySet(green_handle, 3);
+        vTaskPrioritySet(red_handle, 1);
     }
 }
 
@@ -97,5 +97,6 @@ void vBlueLedControllerTask(void *pvParameters)
         SEGGER_RTT_printf(0, "vBlueLedControllerTask running...\r\n"); 
         for(volatile int i = 0 ; i < 10000; i++){}
         BlueTaskProfiler++;
+        vTaskPrioritySet(blue_handle, 1);
     }
 }
