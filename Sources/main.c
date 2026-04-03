@@ -21,6 +21,7 @@
 #include "core_cm7.h"
 #include "SEGGER_RTT.h"
 #include "cmsis_os.h"
+#include <stdbool.h>
 
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
@@ -31,10 +32,16 @@ typedef uint32_t TaskProfiler;
 volatile TaskProfiler BlueTaskProfiler = 0, RedTaskProfiler = 0, GreenTaskProfiler = 0;
 
 // Task handle to be avle to configure the task during runtime if needed.
-TaskHandle_t blue_handle, red_handle, green_handle;\
+TaskHandle_t blue_handle, red_handle, green_handle;
+
+// Suspenion monitor. 
+volatile uint32_t suspend_monitor = 0;
 
 // Variable to get the current priority of the task. 
 uint32_t green_priority;
+
+// If the task is suspended or not.
+bool blue_is_suspended;
 
 void vBlueLedControllerTask(void *pvParameters);
 void vRedLedControllerTask(void *pvParameters);
@@ -49,14 +56,14 @@ int main(void)
                 "Red LED Controller",
                 256,
                 NULL,
-                2,
+                1,
                 &red_handle);
     
     xTaskCreate(vBlueLedControllerTask,
                 "Blue LED Controller",
                 256,
                 NULL,
-                2,
+                1,
                 &blue_handle); 
     
     xTaskCreate(vGreenLedControllerTask,
@@ -75,13 +82,24 @@ void vRedLedControllerTask(void *pvParameters)
     while(1)
     {
         SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\n"); 
-        for(volatile int i = 0 ; i < 10000; i++){}
+        for(volatile int i = 0 ; i < 100000; i++){}
         RedTaskProfiler++;
+        suspend_monitor++;
 
-        // Changing Grteen Task to higher priority to see the effect of preemption.
-        vTaskPrioritySet(red_handle, 1);
-        // Get the current priority of the green task to see the effect of priority change.
-        green_priority = uxTaskPriorityGet(green_handle);
+        if(suspend_monitor == 50)
+        {
+            vTaskSuspend(blue_handle);
+            blue_is_suspended = true;
+        } else if(suspend_monitor == 100 && blue_is_suspended)
+        {
+            vTaskResume(blue_handle);
+            blue_is_suspended = false;
+            suspend_monitor = 0;
+        }
+        else
+        {
+            // Do nothing.
+        }
     }
 }
 
@@ -90,7 +108,7 @@ void vGreenLedControllerTask(void *pvParameters)
     while(1)
     {
         SEGGER_RTT_printf(0, "vGreenLedControllerTask running...\r\n"); 
-        for(volatile int i = 0 ; i < 10000; i++){}
+        for(volatile int i = 0 ; i < 100000; i++){}
         GreenTaskProfiler++;
     }
 }
@@ -100,8 +118,7 @@ void vBlueLedControllerTask(void *pvParameters)
     while(1)
     {
         SEGGER_RTT_printf(0, "vBlueLedControllerTask running...\r\n"); 
-        for(volatile int i = 0 ; i < 10000; i++){}
+        for(volatile int i = 0 ; i < 100000; i++){}
         BlueTaskProfiler++;
-        vTaskPrioritySet(blue_handle, 1);
     }
 }
