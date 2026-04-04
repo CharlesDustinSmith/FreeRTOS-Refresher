@@ -37,9 +37,6 @@ TaskHandle_t blue_handle, red_handle, green_handle;
 // Variable to get the current priority of the task. 
 uint32_t green_priority;
 
-// Delay amound in ms
-const TickType_t _50ms = pdMS_TO_TICKS(50);
-
 void vBlueLedControllerTask(void *pvParameters);
 void vRedLedControllerTask(void *pvParameters);
 void vGreenLedControllerTask(void *pvParameters);
@@ -81,7 +78,6 @@ void vRedLedControllerTask(void *pvParameters)
         SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\n"); 
         for(volatile int i = 0 ; i < 100000; i++){}
         RedTaskProfiler++;
-        vTaskDelay(_50ms);
     }
 }
 
@@ -97,8 +93,16 @@ void vGreenLedControllerTask(void *pvParameters)
 
 void vBlueLedControllerTask(void *pvParameters)
 {
+    TickType_t xLastWakeTime; 
+    // Delay amound in ms
+    const TickType_t xPeriod = pdMS_TO_TICKS(500);
+
+    xLastWakeTime = xTaskGetTickCount();
+
     while(1)
     {
+        vTaskDelayUntil(&xLastWakeTime, xPeriod);
+
         SEGGER_RTT_printf(0, "vBlueLedControllerTask running...\r\n"); 
         for(volatile int i = 0 ; i < 100000; i++){}
         BlueTaskProfiler++;
