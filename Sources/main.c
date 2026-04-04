@@ -17,11 +17,11 @@
  */
 
 #include <stdint.h>
+#include <stdbool.h>
 #include "stm32f767xx.h"
 #include "core_cm7.h"
 #include "SEGGER_RTT.h"
 #include "cmsis_os.h"
-#include <stdbool.h>
 
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
@@ -35,13 +35,16 @@ volatile TaskProfiler BlueTaskProfiler = 0, RedTaskProfiler = 0, GreenTaskProfil
 TaskHandle_t blue_handle, red_handle, green_handle;
 
 // Suspenion monitor. 
-volatile uint32_t suspend_monitor = 0;
+uint32_t suspend_monitor = 0;
+uint32_t execution_monitor = 0;
 
 // Variable to get the current priority of the task. 
 uint32_t green_priority;
 
 // If the task is suspended or not.
-bool blue_is_suspended;
+bool blue_is_suspended = false;
+bool is_killed = false;
+
 
 void vBlueLedControllerTask(void *pvParameters);
 void vRedLedControllerTask(void *pvParameters);
@@ -84,17 +87,18 @@ void vRedLedControllerTask(void *pvParameters)
         SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\n"); 
         for(volatile int i = 0 ; i < 100000; i++){}
         RedTaskProfiler++;
-        suspend_monitor++;
+        execution_monitor++;
 
-        if(suspend_monitor == 50)
+        if(execution_monitor == 50)
         {
-            vTaskSuspend(blue_handle);
-            blue_is_suspended = true;
-        } else if(suspend_monitor == 100 && blue_is_suspended)
+            is_killed = true;
+            execution_monitor = 0; 
+            vTaskDelete(red_handle);
+        } else if(execution_monitor == 100 && blue_is_suspended)
         {
-            vTaskResume(blue_handle);
-            blue_is_suspended = false;
-            suspend_monitor = 0;
+            // vTaskResume(blue_handle);
+            // blue_is_suspended = false;
+            // suspend_monitor = 0;
         }
         else
         {
