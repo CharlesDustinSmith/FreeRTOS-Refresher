@@ -34,17 +34,11 @@ volatile TaskProfiler BlueTaskProfiler = 0, RedTaskProfiler = 0, GreenTaskProfil
 // Task handle to be avle to configure the task during runtime if needed.
 TaskHandle_t blue_handle, red_handle, green_handle;
 
-// Suspenion monitor. 
-uint32_t suspend_monitor = 0;
-uint32_t execution_monitor = 0;
-
 // Variable to get the current priority of the task. 
 uint32_t green_priority;
 
-// If the task is suspended or not.
-bool blue_is_suspended = false;
-bool is_killed = false;
-
+// Delay amound in ms
+const TickType_t _50ms = pdMS_TO_TICKS(50);
 
 void vBlueLedControllerTask(void *pvParameters);
 void vRedLedControllerTask(void *pvParameters);
@@ -87,23 +81,7 @@ void vRedLedControllerTask(void *pvParameters)
         SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\n"); 
         for(volatile int i = 0 ; i < 100000; i++){}
         RedTaskProfiler++;
-        execution_monitor++;
-
-        if(execution_monitor == 50)
-        {
-            is_killed = true;
-            execution_monitor = 0; 
-            vTaskDelete(red_handle);
-        } else if(execution_monitor == 100 && blue_is_suspended)
-        {
-            // vTaskResume(blue_handle);
-            // blue_is_suspended = false;
-            // suspend_monitor = 0;
-        }
-        else
-        {
-            // Do nothing.
-        }
+        vTaskDelay(_50ms);
     }
 }
 
