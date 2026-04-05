@@ -29,7 +29,7 @@
 
 // Task profiler / counter. 
 typedef uint32_t TaskProfiler;
-volatile TaskProfiler BlueTaskProfiler = 0, RedTaskProfiler = 0, GreenTaskProfiler = 0;
+volatile TaskProfiler BlueTaskProfiler = 0, RedTaskProfiler = 0, GreenTaskProfiler = 0, IdleTaskProfiler = 0;
 
 // Task handle to be avle to configure the task during runtime if needed.
 TaskHandle_t blue_handle, red_handle, green_handle;
@@ -37,9 +37,14 @@ TaskHandle_t blue_handle, red_handle, green_handle;
 // Variable to get the current priority of the task. 
 uint32_t green_priority;
 
+// Delays
+const TickType_t _100ms = pdMS_TO_TICKS(100);
+const TickType_t _250ms = pdMS_TO_TICKS(100);
+
 void vBlueLedControllerTask(void *pvParameters);
 void vRedLedControllerTask(void *pvParameters);
 void vGreenLedControllerTask(void *pvParameters);
+void vApplicationIdleHook(void);
 
 int main(void)
 {
@@ -75,9 +80,10 @@ void vRedLedControllerTask(void *pvParameters)
 {
     while(1)
     {
-        SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\n"); 
+        SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\nTask Watermark: %lu\r\n", uxTaskGetStackHighWaterMark(red_handle)); 
         for(volatile int i = 0 ; i < 100000; i++){}
         RedTaskProfiler++;
+        vTaskDelay(_250ms);
     }
 }
 
@@ -85,9 +91,10 @@ void vGreenLedControllerTask(void *pvParameters)
 {
     while(1)
     {
-        SEGGER_RTT_printf(0, "vGreenLedControllerTask running...\r\n"); 
+        SEGGER_RTT_printf(0, "vGreenLedControllerTask running...\r\nTask Watermark: %lu\r\n", uxTaskGetStackHighWaterMark(green_handle)); 
         for(volatile int i = 0 ; i < 100000; i++){}
         GreenTaskProfiler++;
+        vTaskDelay(_250ms);
     }
 }
 
@@ -95,7 +102,7 @@ void vBlueLedControllerTask(void *pvParameters)
 {
     TickType_t xLastWakeTime; 
     // Delay amound in ms
-    const TickType_t xPeriod = pdMS_TO_TICKS(500);
+    const TickType_t xPeriod = pdMS_TO_TICKS(1000);
 
     xLastWakeTime = xTaskGetTickCount();
 
@@ -103,8 +110,14 @@ void vBlueLedControllerTask(void *pvParameters)
     {
         vTaskDelayUntil(&xLastWakeTime, xPeriod);
 
-        SEGGER_RTT_printf(0, "vBlueLedControllerTask running...\r\n"); 
+        SEGGER_RTT_printf(0, "vBlueLedControllerTask running...\r\nTask Watermark: %lu\r\n", uxTaskGetStackHighWaterMark(blue_handle)); 
         for(volatile int i = 0 ; i < 100000; i++){}
         BlueTaskProfiler++;
+        vTaskDelay(_250ms);
     }
+}
+
+void vApplicationIdleHook(void)
+{
+	IdleTaskProfiler++;
 }
