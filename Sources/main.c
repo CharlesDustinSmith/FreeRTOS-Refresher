@@ -80,7 +80,7 @@ void vRedLedControllerTask(void *pvParameters)
 {
     while(1)
     {
-        SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\nTask Watermark: %lu\r\n", uxTaskGetStackHighWaterMark(red_handle)); 
+        SEGGER_RTT_printf(0, "vRedLedControllerTask running...\r\nTask Watermark (Red Led Controller Task): %lu\r\n", uxTaskGetStackHighWaterMark(red_handle)); 
         for(volatile int i = 0 ; i < 100000; i++){}
         RedTaskProfiler++;
         vTaskDelay(_250ms);
@@ -91,7 +91,7 @@ void vGreenLedControllerTask(void *pvParameters)
 {
     while(1)
     {
-        SEGGER_RTT_printf(0, "vGreenLedControllerTask running...\r\nTask Watermark: %lu\r\n", uxTaskGetStackHighWaterMark(green_handle)); 
+        SEGGER_RTT_printf(0, "vGreenLedControllerTask running...\r\nTask Watermark (Green Led Controller Task): %lu\r\n", uxTaskGetStackHighWaterMark(green_handle)); 
         for(volatile int i = 0 ; i < 100000; i++){}
         GreenTaskProfiler++;
         vTaskDelay(_250ms);
@@ -110,7 +110,7 @@ void vBlueLedControllerTask(void *pvParameters)
     {
         vTaskDelayUntil(&xLastWakeTime, xPeriod);
 
-        SEGGER_RTT_printf(0, "vBlueLedControllerTask running...\r\nTask Watermark: %lu\r\n", uxTaskGetStackHighWaterMark(blue_handle)); 
+        SEGGER_RTT_printf(0, "vBlueLedControllerTask running...\r\nTask Watermark (Blue Led Controller Task): %lu\r\n", uxTaskGetStackHighWaterMark(blue_handle)); 
         for(volatile int i = 0 ; i < 100000; i++){}
         BlueTaskProfiler++;
         vTaskDelay(_250ms);
